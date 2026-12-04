@@ -22,10 +22,7 @@
     return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (paths[name] || paths.help) + '</svg>';
   }
 
-  function avatar(kind) {
-    if (kind === 'child') return '<svg class="person-avatar" viewBox="0 0 120 120" role="img" aria-label="Ilustra\u00e7\u00e3o de Lia"><circle cx="60" cy="60" r="58" fill="#d9f2ff"/><path d="M23 73c-3-26 10-47 37-47s40 21 37 47l-9 19H32Z" fill="#51331e"/><path d="M38 39c11-14 37-15 48 2 6 9 4 31-2 43-5 10-13 16-24 16S41 94 35 83c-7-14-6-34 3-44Z" fill="#f5a66f"/><path d="M34 51c2-21 14-31 30-31 17 0 29 13 29 33-8-4-14-13-18-21-9 9-23 15-41 15Z" fill="#55341e"/><path d="M34 50c-4 18-4 32 5 43-14-5-23-20-20-36 2-12 8-24 18-31Z" fill="#55341e"/><path d="M89 50c5 16 4 31-4 43 16-7 22-25 16-41-3-10-8-17-15-22Z" fill="#55341e"/><circle cx="45" cy="66" r="3" fill="#162c2c"/><circle cx="73" cy="66" r="3" fill="#162c2c"/><path d="M49 79c7 7 15 7 22 0" fill="none" stroke="#8f442a" stroke-width="2.5" stroke-linecap="round"/><path d="M82 26c8-11 21-4 17 5 11-3 14 8 6 13-9 6-20-2-23-18Z" fill="#f4ce31"/><path d="M39 103c5 7 14 10 22 10s17-3 22-10" fill="#ffc928"/></svg>';
-    return '<svg class="person-avatar" viewBox="0 0 120 120" role="img" aria-label="Ilustra\u00e7\u00e3o de Ana"><circle cx="60" cy="60" r="58" fill="#d9f3c8"/><path d="M22 70c-3-27 12-49 38-49s41 22 38 49l-8 26H30Z" fill="#563522"/><path d="M39 37c10-13 34-15 46 1 7 10 5 32-2 45-5 10-13 15-23 15S42 93 36 82c-7-13-6-34 3-45Z" fill="#f6ad78"/><path d="M34 48c1-20 14-31 30-31 17 0 29 13 29 34-9-5-15-13-20-22-9 10-23 16-40 16Z" fill="#54331f"/><path d="M35 45c-10 11-14 28-10 42l10 12c-14-4-22-17-20-33 1-13 7-24 20-33Z" fill="#54331f"/><path d="M89 43c10 12 14 28 9 44l-10 12c14-5 21-18 19-34-1-12-7-23-18-31Z" fill="#54331f"/><circle cx="46" cy="64" r="3" fill="#182d28"/><circle cx="73" cy="64" r="3" fill="#182d28"/><path d="M49 78c7 7 15 7 22 0" fill="none" stroke="#914c31" stroke-width="2.5" stroke-linecap="round"/><circle cx="31" cy="77" r="5" fill="#f5d34a"/><path d="M37 103c6 8 14 11 23 11s17-3 23-11" fill="#36a852"/></svg>';
-  }
+function avatar(kind) { var child = kind === 'child'; return '<span class="person-avatar official-avatar ' + (child ? 'avatar-daughter' : 'avatar-mother') + '" role="img" aria-label="Retrato de ' + (child ? 'Lia' : 'Ana') + '"></span>'; }
 
   var modules = [
     { id: 'caderneta', title: 'Caderneta', desc: 'Acompanhe as vacinas da sua fam\u00edlia.', icon: 'calendar', color: 'mint' },
@@ -39,13 +36,12 @@
     var cards = modules.filter(function (m) { return m.id !== 'tea'; }).map(function (m) {
       return '<button class="module-card ' + m.color + '" type="button" data-page="' + m.id + '"><span class="module-top"><span class="module-icon">' + icon(m.icon) + '</span><span class="module-title">' + m.title + '</span><span class="chevron">\u203a</span></span><span class="module-desc">' + m.desc + '</span></button>';
     }).join('');
-    main.innerHTML = '<h1 class="greeting">Ol\u00e1, ' + activeProfile + '!</h1><p class="intro">Como podemos ajudar sua fam\u00edlia hoje?</p>' +
+    main.innerHTML = '<section class="welcome-hero" aria-label="Boas-vindas"><img class="welcome-family" src="assets/familia-boas-vindas.svg" alt="Pai, m&atilde;e, irm&atilde; mais velha e irm&atilde;o mais novo reunidos e acenando para dar boas-vindas"><div class="welcome-copy"><h1 class="greeting">Ol\u00e1, ' + activeProfile + '!</h1><p>Como podemos ajudar sua fam\u00edlia hoje?</p><button class="welcome-action" type="button" data-page="caderneta">Acessar caderneta <span aria-hidden="true">&rsaquo;</span></button></div></section>' +
       '<section class="family-panel"><h2 class="section-title">' + icon('family') + 'Perfis da fam\u00edlia</h2><div class="profile-grid">' +
       '<article class="profile-card ' + (activeProfile === 'Ana' ? 'selected' : '') + '">' + avatar('adult') + '<h3 class="profile-name">Ana</h3><span class="role-pill">Respons\u00e1vel</span><button class="access-profile" type="button" data-profile="Ana">Acessar perfil ' + icon('arrow') + '</button></article>' +
       '<article class="profile-card ' + (activeProfile === 'Lia' ? 'selected' : '') + '">' + avatar('child') + '<h3 class="profile-name">Lia</h3><span class="role-pill child">Crian\u00e7a</span><button class="access-profile" type="button" data-profile="Lia">Acessar perfil ' + icon('arrow') + '</button></article></div></section>' +
       '<section class="module-grid" aria-label="M\u00f3dulos principais">' + cards + '</section>' +
-      '<button class="more-link" type="button" data-action="more">Outros recursos ' + icon('arrow') + '</button>' +
-      '<aside class="care-banner"><p>Informa\u00e7\u00e3o clara<br>para cuidar melhor.</p><img class="family-illustration" src="assets/familia.svg" alt="Fam&iacute;lia reunida: dois respons&aacute;veis, uma filha mais velha e um filho mais novo"></aside>';
+      '<button class="more-link" type="button" data-action="more">Outros recursos ' + icon('arrow') + '</button>';
     setNav('home');
   }
 
@@ -81,7 +77,7 @@
   function topicLink(title, text, symbol, page) { return '<button class="topic-card topic-link" type="button" data-page="' + page + '"><span class="topic-icon">' + icon(symbol) + '</span><span class="topic-copy"><strong>' + title + '</strong><span class="topic-description">' + text + '</span></span><span class="chevron">&rsaquo;</span></button>'; }
   function infoCard(title, text) { return '<article class="info-card"><strong>' + title + '</strong><p>' + text + '</p></article>'; }
   function validationNote() { return '<div class="source-note"><strong>Conte&uacute;do demonstrativo</strong><br>As informa&ccedil;&otilde;es precisam ser revisadas por profissionais de sa&uacute;de e conferidas com as recomenda&ccedil;&otilde;es oficiais vigentes antes de serem usadas como orienta&ccedil;&atilde;o.</div>'; }
-function familySpotlight(label, caption, symbol) { return '<aside class="family-scene"><div class="family-scene-copy"><span class="scene-badge">' + icon(symbol) + label + '</span><p>' + caption + '</p></div><img src="assets/familia.svg" alt="Os mesmos dois respons&aacute;veis, a filha mais velha e o filho mais novo" loading="lazy"></aside>'; }
+function familySpotlight(label, caption, symbol) { return '<aside class="family-scene"><div class="family-scene-copy"><span class="scene-badge">' + icon(symbol) + label + '</span><p>' + caption + '</p></div><img src="assets/familia-boas-vindas.svg" alt="Pai, m&atilde;e, filha mais velha e filho mais novo reunidos" loading="lazy"></aside>'; }
   function place(title, text) { return '<article class="place-card"><strong>' + title + '</strong><p>' + text + '</p></article>'; }
   function setNav(key) {
     document.querySelectorAll('.nav-item').forEach(function (el) { var active = el.getAttribute('data-nav') === key; el.classList.toggle('is-active', active); if (active) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
@@ -114,4 +110,3 @@ function familySpotlight(label, caption, symbol) { return '<aside class="family-
   document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && !overlay.hidden) closeSheet(); });
   home();
 }());
-
