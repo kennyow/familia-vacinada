@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Prot&oacute;tipo naveg&aacute;vel do app Fam&iacute;lia Vacinada.">
+  <title>Fam&iacute;lia Vacinada</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-row">
+        <button class="brand" type="button" data-action="home" aria-label="Fam&iacute;lia Vacinada, in&iacute;cio">
+          <img class="brand-mark" src="assets/logo.svg" alt="">
+          <span class="brand-name"><span>Fam&iacute;lia</span><span>Vacinada</span></span>
+        </button>
+        <button class="profile-shortcut" type="button" data-action="profile" aria-label="Abrir perfis da fam&iacute;lia">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="5.1"/><path d="M6.8 27c.7-5.4 4.2-8.1 9.2-8.1s8.5 2.7 9.2 8.1"/></svg>
+        </button>
+      </div>
+      <svg class="header-wave" viewBox="0 0 420 38" preserveAspectRatio="none" aria-hidden="true">
+        <path class="wave-blue" d="M0 7c67 23 124 23 195 10 75-14 143-6 225 0v9c-79-7-148-14-223 0C123 39 64 37 0 17Z"/>
+        <path class="wave-green" d="M0 26C84 35 140 10 219 8c72-2 129 24 201 5v10c-76 19-130-7-201-7C140 16 83 40 0 34Z"/>
+        <path class="wave-pale" d="M0 33c86 8 144-7 220-6 79 0 128 15 200 5v6H0Z"/>
+      </svg>
+    </header>
+    <main id="main" class="main-content" tabindex="-1"></main>
+    <nav class="bottom-nav" aria-label="Navega&ccedil;&atilde;o principal">
+      <button class="nav-item is-active" type="button" data-nav="home" aria-current="page">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>In&iacute;cio</span>
+      </button>
+      <button class="nav-item" type="button" data-nav="family">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c.4-4 2.4-6 6-6s5.6 2 6 6m0-5c3-.5 5.2 1 6 4"/></svg></span><span>Fam&iacute;lia</span>
+      </button>
+      <button class="nav-item" type="button" data-nav="help">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.7 1.5c-.7.8-2.2 1.1-2.2 2.7m0 3.1h.01"/></svg></span><span>Ajuda</span>
+      </button>
+    </nav>
+  </div>
+  <div class="overlay" id="overlay" hidden>
+    <div class="overlay-backdrop" data-action="close-overlay"></div>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet-heading"><h2 id="sheet-title">Mais op&ccedil;&otilde;es</h2><button class="icon-button" type="button" data-action="close-overlay" aria-label="Fechar">&times;</button></div>
+      <div id="sheet-content"></div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
