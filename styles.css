@@ -100,3 +100,13 @@ button:focus-visible { outline: 3px solid #e5a620; outline-offset: 3px; }
   .profile-shortcut { width: 50px; height: 50px; } .main-content { padding-inline: 16px; }
   .module-card { min-height: 148px; padding: 12px; } .module-title { font-size: 1.1rem; } .access-profile { font-size: .86rem; }
 }
+
+/* Navegacao dos temas de Educacao */
+.topic-link { width: 100%; border: 0; text-align: left; cursor: pointer; color: inherit; font: inherit; }
+.topic-link > .topic-copy { min-width: 0; flex: 1; }
+.topic-description { display: block; margin-top: 4px; color: var(--muted); font-size: .9rem; line-height: 1.35; }
+.topic-link .chevron { color: var(--green-dark); font-size: 1.8rem; line-height: 1; }
+.topic-link:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.source-note { margin: 14px 0; padding: 13px 15px; border-left: 4px solid var(--green); border-radius: 12px; background: #f1f7f0; color: var(--muted); font-size: .88rem; line-height: 1.45; }
+.source-note strong { color: var(--ink); }
+
